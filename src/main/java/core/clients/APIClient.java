@@ -61,4 +61,14 @@ public class APIClient {
                 .extract()
                 .response();
     }
+
+    public Response getBookingId(){
+        return getRequestSpec()
+                .when()
+                .get(ApiEndpoints.BOOKINGID.getPath())
+                .then()
+                .statusCode(200)
+                .extract()
+                .response();
+    }
 }
