@@ -62,10 +62,10 @@ public class APIClient {
                 .response();
     }
 
-    public Response getBookingId(){
+    public Response getBookingById(){
         return getRequestSpec()
                 .when()
-                .get(ApiEndpoints.BOOKINGID.getPath())
+                .get(ApiEndpoints.BOOKINGBYID.getPath())
                 .then()
                 .statusCode(200)
                 .extract()

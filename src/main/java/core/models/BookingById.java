@@ -1,11 +1,9 @@
 package core.models;
 
-import java.util.List;
-
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-public class BookingId {
+public class BookingById {
     private String firstname;
 
     private String lastname;
@@ -21,7 +19,7 @@ public class BookingId {
 
 
     @JsonCreator
-    public BookingId(
+    public BookingById(
             @JsonProperty ("firstname") String firstname,
             @JsonProperty ("lastname") String lastname,
             @JsonProperty ("totalprice") int totalprice,

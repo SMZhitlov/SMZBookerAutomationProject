@@ -3,7 +3,7 @@ package core.settings;
 public enum ApiEndpoints {
     PING("/ping"),
     BOOKING("/booking"),
-    BOOKINGID("/booking/1");
+    BOOKINGBYID("/booking/1");
 
     private final String path;
 

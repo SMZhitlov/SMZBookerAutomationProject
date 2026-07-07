@@ -2,7 +2,8 @@ package tests;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import core.clients.APIClient;
-import core.models.BookingId;
+import core.models.BookingById;
+import core.models.BookingById;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -10,7 +11,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-public class GetBookingIdTest {
+public class GetBookingByIdTest {
 
     private APIClient apiClient;
     private ObjectMapper objectMapper;
@@ -23,18 +24,18 @@ public class GetBookingIdTest {
 
     @Test
     public void testGetBookingId() throws Exception {
-        Response response = apiClient.getBookingId();
+        Response response = apiClient.getBookingById();
         assertThat(response.getStatusCode()).isEqualTo(200);
 
-        BookingId bookingId = objectMapper.readValue(response.getBody().asString(), BookingId.class);
+        BookingById bookingById = objectMapper.readValue(response.getBody().asString(), BookingById.class);
 
-        assertThat(bookingId.getFirstname()).isEqualTo("Sally");
-        assertThat(bookingId.getLastname()).isEqualTo("Brown");
-        assertThat(bookingId.getTotalprice()).isEqualTo(111);
-        assertThat(bookingId.getDepositpaid()).isTrue();
-        assertThat(bookingId.getAdditionalneeds()).isEqualTo("Breakfast");
+        assertThat(bookingById.getFirstname()).isEqualTo("Sally");
+        assertThat(bookingById.getLastname()).isEqualTo("Brown");
+        assertThat(bookingById.getTotalprice()).isEqualTo(111);
+        assertThat(bookingById.getDepositpaid()).isTrue();
+        assertThat(bookingById.getAdditionalneeds()).isEqualTo("Breakfast");
 
-        BookingId.Bookingdates bookingDates = bookingId.getBookingdates();
+        BookingById.Bookingdates bookingDates = bookingById.getBookingdates();
         assertThat(bookingDates.getCheckin()).isEqualTo("2013-02-23");
         assertThat(bookingDates.getCheckout()).isEqualTo("2014-10-23");
     }
