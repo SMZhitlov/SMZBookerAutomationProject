@@ -2,16 +2,23 @@ package core.clients;
 
 import core.settings.ApiEndpoints;
 import io.restassured.RestAssured;
+import io.restassured.filter.Filter;
+import io.restassured.filter.FilterContext;
 import io.restassured.response.Response;
+import io.restassured.specification.FilterableRequestSpecification;
+import io.restassured.specification.FilterableResponseSpecification;
 import io.restassured.specification.RequestSpecification;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
 
+
+
 public class APIClient {
 
     private final String baseUrl;
+    private String token;
 
     public APIClient(){
         this.baseUrl = determineBaseUrl();
@@ -42,6 +49,8 @@ public class APIClient {
                 .header("Accept", "application/json");
     }
 
+
+
     public Response ping() {
         return getRequestSpec()
                 .when()
@@ -62,13 +71,15 @@ public class APIClient {
                 .response();
     }
 
-    public Response getBookingById(){
+    public Response getBookingById(int bookingId){
         return getRequestSpec()
+                .pathParam("id", bookingId)
                 .when()
-                .get(ApiEndpoints.BOOKINGBYID.getPath())
+                .get(ApiEndpoints.BOOKING.getPath() + "/{id}")
                 .then()
-                .statusCode(200)
                 .extract()
                 .response();
     }
+
+
 }
