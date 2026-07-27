@@ -46,9 +46,33 @@ public class APIClient {
         return RestAssured.given()
                 .baseUri(baseUrl)
                 .header("Content-Type", "application/json")
-                .header("Accept", "application/json");
+                .header("Accept", "application/json")
+                .filter(addAuthTokenFilter());
     }
 
+    public void createToken(String username, String password) {
+
+        String requestBody = String.format("{ \"username\": \"%s\",\"password\": \"%s\" }", username, password);
+        Response response = getRequestSpec()
+                .body(requestBody) // Устанавливаем тело запроса
+                .when()
+                .post(ApiEndpoints.AUTH.getPath()) // POST-запрос на эндпоинт
+                .then()
+                .statusCode(200) // Проверяем, что статус ответа 200 (ОК)
+                .extract()
+                .response();
+        token = response.jsonPath().getString("token");
+    }
+
+    private Filter addAuthTokenFilter() {
+        return (FilterableRequestSpecification requestSpec,
+                FilterableResponseSpecification responseSpec, FilterContext ctx) -> {
+            if (token != null) {
+                requestSpec.header("Cookie", "token=" + token);
+            }
+            return ctx.next(requestSpec, responseSpec);
+        };
+    }
 
 
     public Response ping() {
@@ -81,5 +105,16 @@ public class APIClient {
                 .response();
     }
 
+    public Response deleteBooking(int bookingId) {
+        return getRequestSpec()
+                .pathParam("id", bookingId)
+                .when()
+                .delete(ApiEndpoints.BOOKING.getPath() + "/{id}")
+                .then()
+                .log().all()
+                .statusCode(201)
+                .extract()
+                .response();
+    }
 
 }
